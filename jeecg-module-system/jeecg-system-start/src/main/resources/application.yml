@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: jeecg-system
+  ai:
+    openai:
+      api-key: sk-ec1956b29ea14537ac7b609056752ef9
+      base-url: https://api.deepseek.com
+      chat:
+        options:
+          model: deepseek-chat
+  profiles:
+    active: '@profile.name@'
