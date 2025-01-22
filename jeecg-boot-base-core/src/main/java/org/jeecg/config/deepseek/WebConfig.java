@@ -18,6 +18,6 @@ public class WebConfig implements WebMvcConfigurer {
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
         System.out.println("registry = " + registry);
-        registry.addInterceptor(requestLimitInterceptor).addPathPatterns("/**/deepseek/**");
+        registry.addInterceptor(requestLimitInterceptor).addPathPatterns("/**/deepseek11/**");
     }
 }
