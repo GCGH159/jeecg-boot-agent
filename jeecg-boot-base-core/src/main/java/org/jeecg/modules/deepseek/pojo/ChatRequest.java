@@ -14,6 +14,8 @@ public class ChatRequest {
     List<OpenAiApi.FunctionTool> tools;
     private String toolChoice;
 
+    private boolean stream = false;
+
     @Data
     public static class Message {
         private String role;

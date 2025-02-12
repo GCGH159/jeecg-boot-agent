@@ -8,5 +8,11 @@ spring:
       chat:
         options:
           model: deepseek-chat
+    vectorstore:
+      redis:
+        initialize-schema: true
+        index-name: custom-index
+        prefix: custom-prefix
+        batching-strategy: TOKEN_COUNT # Optional: Controls how documents are batched for embedding
   profiles:
     active: '@profile.name@'

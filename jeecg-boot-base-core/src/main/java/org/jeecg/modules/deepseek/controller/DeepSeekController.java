@@ -61,7 +61,7 @@ public class DeepSeekController {
 
         List<Message> messageList = Arrays.asList(new SystemMessage("请全部用简体中文回答"), new UserMessage(message));
         Prompt prompt = new Prompt(messageList);
-        return deepseekChatModel.stream(prompt).map((r) -> r.getResult() != null && r.getResult().getOutput() != null && r.getResult().getOutput().getContent() != null ? r.getResult().getOutput().getContent() : "").filter(StringUtils::hasLength);
+        return deepseekChatModel.stream(prompt).map((r) -> r.getResult() != null && r.getResult().getOutput() != null && r.getResult().getOutput().getText() != null ? r.getResult().getOutput().getText() : "").filter(StringUtils::hasLength);
     }
 
     @GetMapping(value = "/openai/chat/v1")
@@ -73,7 +73,7 @@ public class DeepSeekController {
 
         Prompt prompt = new Prompt(messageList);
         ChatResponse response = this.deepseekChatModel.call(prompt); // Enable the function
-        String content = response.getResult().getOutput().getContent();
+        String content = response.getResult().getOutput().getText();
         HashMap<String, String> stringStringHashMap = new HashMap<>();
         stringStringHashMap.put("content", content);
         return stringStringHashMap;
