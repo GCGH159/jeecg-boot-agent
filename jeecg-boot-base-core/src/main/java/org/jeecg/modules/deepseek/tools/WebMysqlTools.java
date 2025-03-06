@@ -36,7 +36,7 @@ public class WebMysqlTools {
         return () -> {
             try {
 
-                List<Map<String, Object>> maps = sitemapService.GetByCondition("SELECT TABLE_NAME,TABLE_COMMENT FROM information_schema.TABLES  WHERE TABLE_SCHEMA = 'jeecg_boot_2025_1' AND TABLE_NAME LIKE 'web%'; ", new HashMap<String, Object>());
+                List<Map<String, Object>> maps = sitemapService.GetByCondition("SELECT TABLE_NAME,TABLE_COMMENT FROM information_schema.TABLES  WHERE TABLE_SCHEMA = 'jeecg-boot' AND TABLE_NAME LIKE 'web%'; ", new HashMap<String, Object>());
                 log.debug("查询结果{}", maps);
                 return maps;
             } catch (Exception e) {
@@ -66,7 +66,7 @@ public class WebMysqlTools {
     public Function<TableNameQuery, List<Map<String, Object>>> getTableSchema() {
         return request -> {
             try {
-                String databaseName = "jeecg_boot_2025_1"; // 替换为你的数据库名称
+                String databaseName = "jeecg-boot"; // 替换为你的数据库名称
                 String tableName = request.TableName; // 替换为你的表名称
                 String str = "SELECT \n" +
                         "    COLUMN_NAME AS '列名',\n" +

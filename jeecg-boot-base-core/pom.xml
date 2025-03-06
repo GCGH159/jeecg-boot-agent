@@ -262,6 +262,8 @@
 			<version>${jedis.version}</version>
 		</dependency>
 
+
+
 		<dependency>
 			<groupId>org.apache.shiro</groupId>
 			<artifactId>shiro-spring</artifactId>
@@ -337,12 +339,21 @@
 			<optional>true</optional>
 		</dependency>
 
+<!--		<dependency>-->
+<!--			<groupId>org.springframework.ai</groupId>-->
+<!--			<artifactId>spring-ai-neo4j-store</artifactId>-->
+<!--		</dependency>-->
+
+
 		<!-- mini文件存储服务 -->
 		<dependency>
 			<groupId>io.minio</groupId>
 			<artifactId>minio</artifactId>
 		</dependency>
-
+		<dependency>
+			<groupId>redis.clients</groupId>
+			<artifactId>jedis</artifactId>
+		</dependency>
 		<!-- 阿里云短信 -->
 		<dependency>
 			<groupId>com.aliyun</groupId>

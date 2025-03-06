@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.openai.api.OpenAiApi;
+import org.springframework.beans.factory.annotation.Configurable;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.*;
 import org.springframework.web.client.RestTemplate;
@@ -15,11 +16,14 @@ import reactor.core.publisher.Flux;
 import java.util.List;
 
 @Slf4j
+@Configurable
 public class ChatRequestExample {
 
 
     private final WebClient webClient;
     private final ObjectMapper objectMapper;
+
+
 
     public ChatRequestExample() {
         this.webClient = WebClient.builder()
@@ -33,9 +37,10 @@ public class ChatRequestExample {
     private static String OPENAI_API_URL="https://api.deepseek.com/v1/chat/completions";
 
     @Value("${openai.api.api-key}")
-    private static String OPENAI_API_KEY="sk-ec1956b29ea14537ac7b609056752ef9";
+    private static String OPENAI_API_KEY="sk-702d785f102e4adcb4db8f0929ceb8f7";
     public static  ResponseEntity<OpenAiApi.ChatCompletion> requestDeepSeekChat(List<OpenAiApi.FunctionTool> tools, List< ChatRequest.Message> messages) {
         // 1. 构造 ChatRequest 对象
+
         ChatRequest chatRequest = new ChatRequest();
         chatRequest.setModel("deepseek-chat");
         // 1.1 设置消息
@@ -52,7 +57,7 @@ public class ChatRequestExample {
 
         try {
             String s = new ObjectMapper().writeValueAsString(chatRequest);
-            log.debug("模型请求结构: {}", s);
+            log.debug("模型请求结构: \n{}", s);
         } catch (JsonProcessingException e) {
             throw new RuntimeException(e);
         }
@@ -65,7 +70,7 @@ public class ChatRequestExample {
                 url, HttpMethod.POST, requestEntity, OpenAiApi.ChatCompletion.class);
         try {
             String s = new ObjectMapper().writeValueAsString(responseEntity);
-            log.debug("模型输出结果: {}", s);
+            log.debug("模型输出结果: \n{}", s);
 //            System.out.println("s = " + s);
         } catch (JsonProcessingException e) {
             throw new RuntimeException(e);
@@ -81,7 +86,6 @@ public class ChatRequestExample {
         String s = objectMapper.writeValueAsString(chatRequest);
 //        JsonNode jsonNode1 = objectMapper.readTree(chatRequest);
         System.out.println("jsonNode1 = " + s);
-
         return webClient.post()
                 .uri(OPENAI_API_URL)
                 .headers(headers -> headers.set(HttpHeaders.AUTHORIZATION, "Bearer "+OPENAI_API_KEY)) // 设置 Token

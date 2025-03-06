@@ -32,9 +32,9 @@ public class ChatRequest {
             this.content = s;
         }
 
-        public Message(String user, String call, List<OpenAiApi.ChatCompletionMessage.ToolCall> tools) {
+        public Message(String user, String content, List<OpenAiApi.ChatCompletionMessage.ToolCall> tools) {
             this.role = user;
-            this.content = call;
+            this.content = content;
             this.tool_calls = tools;
         }
 
@@ -45,7 +45,10 @@ public class ChatRequest {
         }
 
 
-
+        public Message(String assistant, List<OpenAiApi.ChatCompletionMessage.ToolCall> toolCalls) {
+            this.role = assistant;
+            this.tool_calls = toolCalls;
+        }
     }
 
     @Data

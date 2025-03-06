@@ -33,7 +33,6 @@ public class SitemapControllerApi extends JeecgController<Sitemap, ISitemapServi
 	private ISitemapService sitemapService;
 
 
-
 	 @GetMapping(value = "/sitemap.xml", produces = "application/xml")
 	 @IgnoreAuth
 	 public String getSitemap() {

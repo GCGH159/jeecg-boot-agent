@@ -3,16 +3,16 @@ spring:
     name: jeecg-system
   ai:
     openai:
-      api-key: sk-ec1956b29ea14537ac7b609056752ef9
+      api-key: sk-702d785f102e4adcb4db8f0929ceb8f7
       base-url: https://api.deepseek.com
       chat:
         options:
           model: deepseek-chat
-    vectorstore:
-      redis:
-        initialize-schema: true
-        index-name: custom-index
-        prefix: custom-prefix
-        batching-strategy: TOKEN_COUNT # Optional: Controls how documents are batched for embedding
+#    vectorstore:
+#      redis:
+#        initialize-schema: true
+#        index-name: custom-index
+#        prefix: custom-prefix
+#        batching-strategy: TOKEN_COUNT # Optional: Controls how documents are batched for embedding
   profiles:
     active: '@profile.name@'

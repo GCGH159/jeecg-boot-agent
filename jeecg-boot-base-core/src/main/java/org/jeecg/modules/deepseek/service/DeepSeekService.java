@@ -53,8 +53,11 @@ public class DeepSeekService {
         try {
 
             OpenAiApi.ChatCompletionRequest currentWeather =  chatRequestBean.createChatRequestFunction();
+
+
             List<OpenAiApi.FunctionTool> tools = currentWeather.tools();
             ResponseEntity<OpenAiApi.ChatCompletion> chatCompletionChunkResponseEntity = ChatRequestExample.requestDeepSeekChat(tools, List.of(system, user));
+
             Map<String, FunctionCallback> functionCallbackRegister = deepseekChatModel.getFunctionCallbackRegister();
             OpenAiApi.ChatCompletion body = chatCompletionChunkResponseEntity.getBody();
             if (body != null) {
@@ -62,14 +65,11 @@ public class DeepSeekService {
                     List<OpenAiApi.ChatCompletionMessage.ToolCall> toolCalls = body.choices().get(0).message().toolCalls();
                     if (toolCalls == null || toolCalls.isEmpty()) {
                         body1[0] = body.choices().get(0).message().content();
-
                         bodyMap.put("content", body1[0]);
                         return bodyMap;
                     }
                     body.choices().forEach(choice -> {
-
                         List<OpenAiApi.ChatCompletionMessage.ToolCall> toolCalls1 = choice.message().toolCalls();
-
                         Iterator<OpenAiApi.ChatCompletionMessage.ToolCall> iterator = toolCalls1.iterator();
                         while (iterator.hasNext()) {
                             OpenAiApi.ChatCompletionMessage.ToolCall toolCall = iterator.next(); // 获取当前元素
