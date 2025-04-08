@@ -54,9 +54,7 @@ public class NoteController {
             return ResponseEntity.ofNullable("失败");
         }
         body.choices().forEach(choice -> {
-
             List<OpenAiApi.ChatCompletionMessage.ToolCall> toolCalls1 = choice.message().toolCalls();
-
             //TODO 管理添加的功能，需要人工二次确认才可行
             Iterator<OpenAiApi.ChatCompletionMessage.ToolCall> iterator = toolCalls1.iterator();
             while (iterator.hasNext()) {

@@ -35,7 +35,7 @@ public class VectorStoreConfig {
                 openAiApi,
                 MetadataMode.EMBED,
                 OpenAiEmbeddingOptions.builder()
-                        .dimensions(512)
+                        .dimensions(1024)
                         .encodingFormat("float")
                         .model("BAAI/bge-large-zh-v1.5")
                         .build(),

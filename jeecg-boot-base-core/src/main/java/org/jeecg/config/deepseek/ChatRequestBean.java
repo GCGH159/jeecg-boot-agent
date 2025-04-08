@@ -39,6 +39,7 @@ public class ChatRequestBean {
 
     @Autowired
     private ApplicationContext applicationContext;
+
     private Map<String, ToolCallback> toolCallbackMap;
 
     public ChatRequestBean(OpenAiChatModel deepseekChatModel) {
@@ -111,14 +112,12 @@ public class ChatRequestBean {
             }
             method.setAccessible(true);
         }
-
         prompt = new Prompt("你是一个笔记处理工具的AGI", OpenAiChatOptions.builder()
                 .responseFormat(ResponseFormat.builder()
                         .type(ResponseFormat.Type.TEXT)
                         .build())
                 .toolNames(Set.of("getNoteTextParsing"))
                 .build());
-
         OpenAiApi.ChatCompletionRequest chatRequest = null;
         try {
             chatRequest = (OpenAiApi.ChatCompletionRequest) method.invoke(deepseekChatModel, prompt, false);
@@ -134,7 +133,6 @@ public class ChatRequestBean {
     public  Map<String, ToolCallback> ToosBeanFetcher() {
         return toolCallbackMap;
     }
-
     public  Map<String, ToolCallback> resolveToolCallbacks(ApplicationContext applicationContext) {
 
         GenericApplicationContext genericApplicationContext = new GenericApplicationContext(applicationContext);
@@ -142,7 +140,6 @@ public class ChatRequestBean {
         SpringBeanToolCallbackResolver resolver = SpringBeanToolCallbackResolver.builder()
                 .applicationContext(genericApplicationContext)
                 .build();
-
         Map<String, ToolCallback> toolCallbackMap = new HashMap<>();
         this.tools.forEach(
                 tool -> {
