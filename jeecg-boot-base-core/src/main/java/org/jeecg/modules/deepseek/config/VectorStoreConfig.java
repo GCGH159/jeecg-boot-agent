@@ -45,15 +45,26 @@ public class VectorStoreConfig {
     @Bean(name = "customVectorStore")
     public VectorStore vectorStore(JedisPooled jedisPooled, EmbeddingModel embeddingModel) {
         return RedisVectorStore.builder(jedisPooled, embeddingModel)
-                .indexName("custom-index")                // Optional: defaults to "spring-ai-index"
-                .prefix("custom-prefix")                  // Optional: defaults to "embedding:"
-                .metadataFields(                         // Optional: define metadata fields for filtering
-                        RedisVectorStore.MetadataField.text("nationality"),
-                        RedisVectorStore.MetadataField.tag("country"),
-                        RedisVectorStore.MetadataField.numeric("year1"))
-                .initializeSchema(true)                   // Optional: defaults to false
-                .batchingStrategy(new TokenCountBatchingStrategy()) // Optional: defaults to TokenCountBatchingStrategy
+                // 设置索引名称，可选项，默认值为 "spring-ai-index"
+                .indexName("custom-index")
+                // 设置向量存储前缀，可选项，默认值为 "embedding:"
+                .prefix("custom-prefix")
+                // 设置元数据字段（用于后续过滤），可选项
+                .metadataFields(
+                        RedisVectorStore.MetadataField.text("noteTitle"), // 文本类型字段，例如国籍
+//                        RedisVectorStore.MetadataField.tag("country"),      // 标签类型字段，例如国家
+                        RedisVectorStore.MetadataField.numeric("noteDate"),     // 数值类型字段，例如年份
+                        RedisVectorStore.MetadataField.tag("noteType")
+                )
+                // 是否在构建时初始化 Redis 索引架构，可选项，默认值为 false
+                .initializeSchema(true)
+
+                // 设置批处理策略，可选项，默认使用 TokenCountBatchingStrategy（按 token 数量进行批处理）
+                .batchingStrategy(new TokenCountBatchingStrategy())
+
+                // 构建 RedisVectorStore 实例
                 .build();
-    }
+
+}
 }
 

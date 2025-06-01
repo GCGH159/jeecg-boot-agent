@@ -3,6 +3,7 @@ package org.jeecg.modules.deepseek.tools;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.extern.slf4j.Slf4j;
 import org.jeecg.modules.demo.wuyou.service.ISitemapService;
+import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -32,10 +33,10 @@ public class WebMysqlTools {
 
     @Bean
     @Description("返回目前可以管理的数据库")
+//    @Tool()
     public Supplier<List<Map<String, Object>>> getManageableTableStructures() {
         return () -> {
             try {
-
                 List<Map<String, Object>> maps = sitemapService.GetByCondition("SELECT TABLE_NAME,TABLE_COMMENT FROM information_schema.TABLES  WHERE TABLE_SCHEMA = 'jeecg-boot' AND TABLE_NAME LIKE 'web%'; ", new HashMap<String, Object>());
                 log.debug("查询结果{}", maps);
                 return maps;
@@ -45,6 +46,8 @@ public class WebMysqlTools {
             }
         };
     }
+
+
 
     @Bean
     @Description("根据表结构返回对应的查询sql（不要使用SELECT *），来进行查询数据")

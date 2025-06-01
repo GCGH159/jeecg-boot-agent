@@ -98,6 +98,7 @@ public class ChatRequestBean {
         OpenAiApi.ChatCompletionRequest chatRequest = (OpenAiApi.ChatCompletionRequest) method.invoke(deepseekChatModel, prompt, false);
         this.tools=chatRequest.tools();
         resolveToolCallbacks(applicationContext);
+        
         return chatRequest;
     }
 
@@ -116,7 +117,7 @@ public class ChatRequestBean {
                 .responseFormat(ResponseFormat.builder()
                         .type(ResponseFormat.Type.TEXT)
                         .build())
-                .toolNames(Set.of("getNoteTextParsing"))
+                .toolNames(Set.of("addVectorStoreContent","getRedisQuery"))
                 .build());
         OpenAiApi.ChatCompletionRequest chatRequest = null;
         try {

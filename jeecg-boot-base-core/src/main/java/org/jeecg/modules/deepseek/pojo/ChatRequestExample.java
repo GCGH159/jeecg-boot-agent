@@ -34,15 +34,15 @@ public class ChatRequestExample {
         this.objectMapper = new ObjectMapper();
     }
     @Value("${spring.ai.openai.base-url}")
-    private static String OPENAI_API_URL="https://api.deepseek.com/v1/chat/completions";
+    private static String OPENAI_API_URL="https://api.siliconflow.cn/v1/chat/completions";
 
     @Value("${openai.api.api-key}")
-    private static String OPENAI_API_KEY="sk-702d785f102e4adcb4db8f0929ceb8f7";
+    private static String OPENAI_API_KEY="sk-dpenhzjhsqibrsuhqpoyoplcwsusjxdduqwtdveudiygyjwa";
     public static  ResponseEntity<OpenAiApi.ChatCompletion> requestDeepSeekChat(List<OpenAiApi.FunctionTool> tools, List< ChatRequest.Message> messages) {
         // 1. 构造 ChatRequest 对象
 
         ChatRequest chatRequest = new ChatRequest();
-        chatRequest.setModel("deepseek-chat");
+        chatRequest.setModel("deepseek-ai/DeepSeek-V3");
         // 1.1 设置消息
         chatRequest.setMessages(messages);
         // 1.2 设置工具及其参数

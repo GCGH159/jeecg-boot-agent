@@ -6,6 +6,7 @@ import org.jeecg.modules.deepseek.tools.WebNoteTools;
 import org.springframework.ai.document.Document;
 import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.neo4j.core.Neo4jClient;
 import org.springframework.stereotype.Service;
 
 import java.lang.reflect.RecordComponent;
@@ -17,7 +18,8 @@ public class NoteServiceImpl implements NoteService {
 
     @Autowired
     private VectorStore vectorStore;
-
+//    @Autowired
+//    private Neo4jClient neo4jClient;
     // 假设使用一个简单的内存存储，实际应用中可能需要数据库
     private List<Note> notes = new ArrayList<>();
     
@@ -26,6 +28,11 @@ public class NoteServiceImpl implements NoteService {
 
     @Override
     public void saveNote(WebNoteTools.NoteTextParsingRequest content) {
+//
+//        var query = neo4jClient.query("");
+//        query.run();
+
+
         // 创建新笔记
         Map<String, Object> metadata = Arrays.stream(content.getClass().getRecordComponents())
                 .filter(rc -> !rc.getName().equals("noteContent")) // 排除 noteContent
