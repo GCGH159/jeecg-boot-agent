@@ -12,6 +12,7 @@ import dev.langchain4j.store.embedding.EmbeddingSearchRequest;
 import dev.langchain4j.store.embedding.EmbeddingSearchResult;
 import dev.langchain4j.store.embedding.inmemory.InMemoryEmbeddingStore;
 import lombok.extern.slf4j.Slf4j;
+import org.jeecg.common.api.vo.Result;
 import org.jeecg.config.shiro.IgnoreAuth;
 import org.jeecg.modules.deepseek.pojo.ChatRequest;
 import org.jeecg.modules.deepseek.pojo.ChatRequestExample;
@@ -66,7 +67,7 @@ public class StreamController {
 
     @PostMapping ("/add")
     @IgnoreAuth
-    public String addDocuments(@RequestBody NoteData data) {
+    public Result<String> addDocuments(@RequestBody NoteData data) {
 
         TextSegment segment1 = TextSegment.from("今天买了一双鞋子", new Metadata().put("time","2025年4月").put("姓名","张昊")
                 .put("鞋子","nike").put("userId",12345));
@@ -88,6 +89,6 @@ public class StreamController {
         EmbeddingSearchResult<TextSegment> relevant = inMemoryEmbeddingStore.search(embeddingSearchRequest);
         System.out.println("relevant.matches() = " + relevant.matches());
         String jsonStr = JSONUtil.toJsonStr(relevant.matches());
-        return jsonStr;
+        return Result.OK("添加成功");
     }
 }
