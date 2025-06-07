@@ -131,7 +131,6 @@ public class NoteController {
                 log.info(call);
                 // 如果不是最后一个元素，继续迭代
                 if (iterator.hasNext()) {
-
                 } else {
 //                     如果是最后一个元素，执行额外的逻辑
 

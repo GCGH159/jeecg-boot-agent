@@ -1,11 +1,21 @@
 package org.jeecg.modules.deepseek.controller.steam;
 
+import cn.hutool.json.JSONUtil;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import dev.langchain4j.data.document.Metadata;
+import dev.langchain4j.data.embedding.Embedding;
+import dev.langchain4j.data.segment.TextSegment;
+import dev.langchain4j.model.embedding.EmbeddingModel;
+import dev.langchain4j.store.embedding.EmbeddingSearchRequest;
+import dev.langchain4j.store.embedding.EmbeddingSearchResult;
+import dev.langchain4j.store.embedding.inmemory.InMemoryEmbeddingStore;
+import lombok.extern.slf4j.Slf4j;
 import org.jeecg.config.shiro.IgnoreAuth;
 import org.jeecg.modules.deepseek.pojo.ChatRequest;
 import org.jeecg.modules.deepseek.pojo.ChatRequestExample;
+import org.jeecg.modules.deepseek.pojo.NoteData;
 import org.springframework.ai.document.Document;
 import org.springframework.ai.vectorstore.SearchRequest;
 import org.springframework.ai.vectorstore.VectorStore;
@@ -19,12 +29,21 @@ import reactor.core.publisher.Flux;
 import java.util.List;
 import java.util.Map;
 
+import static dev.langchain4j.store.embedding.filter.MetadataFilterBuilder.metadataKey;
+import static org.springframework.data.neo4j.core.Neo4jClient.log;
+
 @RestController
 @RequestMapping("/deepseek/steam")
+@Slf4j
 public class StreamController {
 
+
+
     @Autowired
-    private VectorStore vectorStore;
+    private InMemoryEmbeddingStore<TextSegment> inMemoryEmbeddingStore;
+
+    @Autowired
+    private EmbeddingModel embeddingModel;
 
     @PostMapping(value = "/stream-proxy" ,produces = MediaType.TEXT_EVENT_STREAM_VALUE)
     @IgnoreAuth
@@ -45,23 +64,30 @@ public class StreamController {
 
 
 
-    @GetMapping("/add")
+    @PostMapping ("/add")
     @IgnoreAuth
-    public String addDocuments() {
-        List<Document> documents = List.of(
-                new Document("Spring AI rocks!! Spring AI rocks!! Spring AI rocks!! Spring AI rocks!! Spring AI rocks!!", Map.of("meta1", "meta1")),
-                new Document("The World is Big and Salvation Lurks Around the Corner"),
-                new Document("You walk forward facing the past and you turn back toward the future.", Map.of("meta2", "meta2")));
-//// 将文档列表添加到 Redis 中
-//// 文档内容会通过嵌入模型生成向量，并存储到 Redis 向量存储中
-//        vectorStore.add(documents);
-//// 检索与查询内容 "Spring" 最相似的文档
-//// 1. 查询内容通过嵌入模型转换为向量
-//// 2. 在 Redis 中寻找与查询向量最相似的向量
-//// 3. 返回与这些向量对应的文档
-        List<Document> results = this.vectorStore.similaritySearch(
-                SearchRequest.builder().query("Spring").topK(5).build());
-        System.out.println("results = " + results);
-        return "Documents added successfully";
+    public String addDocuments(@RequestBody NoteData data) {
+
+        TextSegment segment1 = TextSegment.from("今天买了一双鞋子", new Metadata().put("time","2025年4月").put("姓名","张昊")
+                .put("鞋子","nike").put("userId",12345));
+        TextSegment segment3 = TextSegment.from("今天买了一双白色鞋子", new Metadata().put("time","2025年4月").put("姓名","张昊")
+                .put("鞋子","nike").put("userId",123456));
+        log.info("测试数据，{}",data);
+        Embedding embedding1 = embeddingModel.embed(segment1).content();
+        Embedding embedding3 = embeddingModel.embed(segment3).content();
+        inMemoryEmbeddingStore.add(embedding3,segment3);
+        String add = inMemoryEmbeddingStore.add(embedding1, segment1);
+        Embedding queryEmbedding = embeddingModel.embed("鞋子").content();
+        EmbeddingSearchRequest embeddingSearchRequest = EmbeddingSearchRequest.builder()
+                .queryEmbedding(queryEmbedding)
+
+                .filter(metadataKey("userId").isEqualTo(12345))
+                .maxResults(1)
+                .build();
+
+        EmbeddingSearchResult<TextSegment> relevant = inMemoryEmbeddingStore.search(embeddingSearchRequest);
+        System.out.println("relevant.matches() = " + relevant.matches());
+        String jsonStr = JSONUtil.toJsonStr(relevant.matches());
+        return jsonStr;
     }
 }

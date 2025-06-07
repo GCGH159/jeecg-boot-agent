@@ -43,6 +43,11 @@ public class JeecgSystemApplication extends SpringBootServletInitializer {
                 "Swagger文档: \thttp://" + ip + ":" + port + path + "/doc.html\n" +
                 "----------------------------------------------------------");
 
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+            System.out.println("执行关闭清理工作...");
+            // 在这里执行清理逻辑
+        }));
+
     }
 
 }
