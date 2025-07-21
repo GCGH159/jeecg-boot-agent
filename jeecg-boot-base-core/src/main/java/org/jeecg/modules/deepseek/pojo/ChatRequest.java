@@ -3,6 +3,7 @@ package org.jeecg.modules.deepseek.pojo;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.Data;
 import org.springframework.ai.openai.api.OpenAiApi;
+import org.springframework.ai.openai.api.ResponseFormat;
 
 import java.util.HashMap;
 import java.util.List;
@@ -13,6 +14,7 @@ public class ChatRequest {
     private List<Message> messages;
     List<OpenAiApi.FunctionTool> tools;
     private String toolChoice;
+    private ResponseFormat response_format;
 
     private boolean stream = false;
 

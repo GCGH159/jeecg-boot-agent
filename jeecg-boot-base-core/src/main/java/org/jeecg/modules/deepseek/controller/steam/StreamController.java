@@ -10,6 +10,7 @@ import dev.langchain4j.data.segment.TextSegment;
 import dev.langchain4j.model.embedding.EmbeddingModel;
 import dev.langchain4j.store.embedding.EmbeddingSearchRequest;
 import dev.langchain4j.store.embedding.EmbeddingSearchResult;
+import dev.langchain4j.store.embedding.EmbeddingStore;
 import dev.langchain4j.store.embedding.inmemory.InMemoryEmbeddingStore;
 import lombok.extern.slf4j.Slf4j;
 import org.jeecg.common.api.vo.Result;
@@ -31,7 +32,6 @@ import java.util.List;
 import java.util.Map;
 
 import static dev.langchain4j.store.embedding.filter.MetadataFilterBuilder.metadataKey;
-import static org.springframework.data.neo4j.core.Neo4jClient.log;
 
 @RestController
 @RequestMapping("/deepseek/steam")
@@ -41,7 +41,7 @@ public class StreamController {
 
 
     @Autowired
-    private InMemoryEmbeddingStore<TextSegment> inMemoryEmbeddingStore;
+    private EmbeddingStore<TextSegment> inMemoryEmbeddingStore;
 
     @Autowired
     private EmbeddingModel embeddingModel;
@@ -65,7 +65,7 @@ public class StreamController {
 
 
 
-    @PostMapping ("/add")
+    @PostMapping ("/v1/add")
     @IgnoreAuth
     public Result<String> addDocuments(@RequestBody NoteData data) {
 
@@ -77,11 +77,10 @@ public class StreamController {
         Embedding embedding1 = embeddingModel.embed(segment1).content();
         Embedding embedding3 = embeddingModel.embed(segment3).content();
         inMemoryEmbeddingStore.add(embedding3,segment3);
-        String add = inMemoryEmbeddingStore.add(embedding1, segment1);
+     inMemoryEmbeddingStore.add(embedding1, segment1);
         Embedding queryEmbedding = embeddingModel.embed("鞋子").content();
         EmbeddingSearchRequest embeddingSearchRequest = EmbeddingSearchRequest.builder()
                 .queryEmbedding(queryEmbedding)
-
                 .filter(metadataKey("userId").isEqualTo(12345))
                 .maxResults(1)
                 .build();
@@ -91,4 +90,7 @@ public class StreamController {
         String jsonStr = JSONUtil.toJsonStr(relevant.matches());
         return Result.OK("添加成功");
     }
+
+
+
 }

@@ -71,7 +71,7 @@ public class ChatRequestBean {
         System.out.println("method = " + method);
         Prompt prompt = new Prompt("你是公司内部的AI助手，请格式化输出内容到html的<body>标签中", OpenAiChatOptions.builder()
                 .responseFormat(ResponseFormat.builder()
-                        .type(ResponseFormat.Type.TEXT)
+                        .type(ResponseFormat.Type.JSON_SCHEMA)
                         .build())
 //                .toolNames("Set.of("getWebjbinfoBySelected","getWebTeamMxBySelected","getWebSchoolMxBySelected")")
                 .build());
@@ -117,7 +117,7 @@ public class ChatRequestBean {
                 .responseFormat(ResponseFormat.builder()
                         .type(ResponseFormat.Type.TEXT)
                         .build())
-                .toolNames(Set.of("addVectorStoreContent","getRedisQuery"))
+                .toolNames(Set.of("getNoteTextParsing"))
                 .build());
         OpenAiApi.ChatCompletionRequest chatRequest = null;
         try {
